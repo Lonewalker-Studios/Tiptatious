@@ -5,6 +5,7 @@
     <string name="nav_tip">Tip</string>
     <string name="nav_convert">Convert</string>
     <string name="nav_guide">Guide</string>
+    <string name="nav_settings">Settings</string>
 
     <!-- Tip screen -->
     <string name="label_country">Country</string>
@@ -37,5 +38,17 @@
     <string name="hint_search">Search country or currency</string>
     <string name="country_detail">Range %1$s · %2$s</string>
     <string name="version_format">v%1$s</string>
+    <!-- Settings screen -->
+    <string name="settings_background">Background</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_custom">Custom color</string>
+    <string name="hint_hex">#RRGGBB</string>
+    <string name="settings_presets">Presets</string>
+    <string name="settings_red">Red</string>
+    <string name="settings_green">Green</string>
+    <string name="settings_blue">Blue</string>
+    <string name="settings_custom_hint">Text switches between light and dark automatically so it stays readable on your color.</string>
     <string name="copyright">Copyright (C) Lonewalker Studios. All rights reserved.</string>
 </resources>
