@@ -86,7 +86,10 @@ class CurrencyRepository(context: Context) {
         private const val KEY_FETCHED = "fetched_at"
         private const val STALE_AFTER_MS = 6 * 60 * 60 * 1000L
 
-        /** Approximate rates per 1 USD, used only until live rates have been fetched once. */
+        /**
+         * Approximate rates per 1 USD for major currencies, used only until live rates have been
+         * fetched once. Other currencies can't be converted until then.
+         */
         val FALLBACK_RATES: Map<String, Double> = mapOf(
             "USD" to 1.0, "AED" to 3.6725, "ARS" to 1400.0, "AUD" to 1.52, "BRL" to 5.4,
             "CAD" to 1.38, "CHF" to 0.80, "CLP" to 940.0, "CNY" to 7.1, "COP" to 3900.0,
@@ -98,7 +101,7 @@ class CurrencyRepository(context: Context) {
             "THB" to 32.5, "TRY" to 42.0, "TWD" to 30.5, "VND" to 26000.0, "ZAR" to 17.5,
         )
 
-        /** Currencies offered in pickers: every bundled currency, sorted by code. */
-        val SUPPORTED: List<String> = FALLBACK_RATES.keys.sorted()
+        /** Currencies offered in pickers: every country's currency plus the bundled ones, by code. */
+        val SUPPORTED: List<String> by lazy { (FALLBACK_RATES.keys + CountryTips.currencies).sorted() }
     }
 }

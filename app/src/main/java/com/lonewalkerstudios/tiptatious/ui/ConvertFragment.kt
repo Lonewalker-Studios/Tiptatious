@@ -89,9 +89,12 @@ class ConvertFragment : Fragment(R.layout.fragment_convert) {
         val to = viewModel.homeCurrency.value ?: return
         val table = viewModel.rates.value ?: return
 
-        rateLine.text = table.rate(from, to)?.let {
-            getString(R.string.rate_line, from, String.format(Locale.getDefault(), "%,.4f", it), to)
-        }.orEmpty()
+        val rate = table.rate(from, to)
+        rateLine.text = if (rate != null) {
+            getString(R.string.rate_line, from, String.format(Locale.getDefault(), "%,.4f", rate), to)
+        } else {
+            getString(R.string.rate_unavailable, if (from in table.rates) to else from)
+        }
 
         val amount = amountEdit.text.toString().toDoubleOrNull()
         result.text = amount?.let { table.convert(it, from, to) }?.let { formatMoney(it, to) }.orEmpty()

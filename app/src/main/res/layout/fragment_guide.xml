@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -45,12 +46,24 @@
         android:paddingBottom="8dp" />
 
     <TextView
+        android:id="@+id/versionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/jetbrains_mono_thin"
+        android:gravity="center"
+        android:textSize="20sp"
+        tools:text="v1.1.0" />
+
+    <TextView
         android:id="@+id/legalLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="@font/jetbrains_mono_thin"
         android:gravity="center"
-        android:padding="8dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="8dp"
         android:text="@string/copyright"
         android:textSize="11sp" />
 

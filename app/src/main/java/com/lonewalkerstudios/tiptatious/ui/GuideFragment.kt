@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.lonewalkerstudios.tiptatious.BuildConfig
 import com.lonewalkerstudios.tiptatious.MainActivity
 import com.lonewalkerstudios.tiptatious.R
 import com.lonewalkerstudios.tiptatious.TipViewModel
@@ -39,6 +40,9 @@ class GuideFragment : Fragment(R.layout.fragment_guide) {
             )
         }
         adapter.submit(CountryTips.all)
+
+        view.findViewById<TextView>(R.id.versionLabel).text =
+            getString(R.string.version_format, BuildConfig.VERSION_NAME)
     }
 
     private class CountryAdapter(
