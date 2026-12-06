@@ -8,15 +8,15 @@ import androidx.core.graphics.ColorUtils
 enum class ThemeMode { SYSTEM, LIGHT, DARK, CUSTOM }
 
 /** Stores the chosen background (system, light, dark or a custom color) and applies it. */
-object ThemeSettings {
+object ThemeOptions {
 
-    private const val PREFS = "settings"
+    private const val PREFS = "options"
     private const val KEY_MODE = "theme_mode"
     private const val KEY_COLOR = "custom_color"
 
     const val DEFAULT_CUSTOM_COLOR = 0xFFFFF8E1.toInt()
 
-    /** Swatches offered in Settings: light pastels first, then dark tones. */
+    /** Swatches offered in Options: light pastels first, then dark tones. */
     val PRESETS = intArrayOf(
         0xFFFFF8E1.toInt(), 0xFFE3F2FD.toInt(), 0xFFE8F5E9.toInt(),
         0xFFFCE4EC.toInt(), 0xFFF3E5F5.toInt(), 0xFFECEFF1.toInt(),

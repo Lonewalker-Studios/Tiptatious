@@ -14,7 +14,7 @@
 
         <TextView
             style="@style/TipLabel"
-            android:text="@string/settings_background"
+            android:text="@string/options_background"
             android:textStyle="bold" />
 
         <RadioGroup
@@ -25,22 +25,22 @@
 
             <RadioButton
                 android:id="@+id/themeSystem"
-                style="@style/SettingsOption"
+                style="@style/OptionChoice"
                 android:text="@string/theme_system" />
 
             <RadioButton
                 android:id="@+id/themeLight"
-                style="@style/SettingsOption"
+                style="@style/OptionChoice"
                 android:text="@string/theme_light" />
 
             <RadioButton
                 android:id="@+id/themeDark"
-                style="@style/SettingsOption"
+                style="@style/OptionChoice"
                 android:text="@string/theme_dark" />
 
             <RadioButton
                 android:id="@+id/themeCustom"
-                style="@style/SettingsOption"
+                style="@style/OptionChoice"
                 android:text="@string/theme_custom" />
         </RadioGroup>
 
@@ -81,7 +81,7 @@
             <TextView
                 style="@style/TipLabel"
                 android:layout_marginTop="24dp"
-                android:text="@string/settings_presets" />
+                android:text="@string/options_presets" />
 
             <LinearLayout
                 android:id="@+id/swatchContainer"
@@ -93,7 +93,7 @@
             <TextView
                 style="@style/TipLabel"
                 android:layout_marginTop="24dp"
-                android:text="@string/settings_red" />
+                android:text="@string/options_red" />
 
             <SeekBar
                 android:id="@+id/redBar"
@@ -101,7 +101,7 @@
 
             <TextView
                 style="@style/TipLabel"
-                android:text="@string/settings_green" />
+                android:text="@string/options_green" />
 
             <SeekBar
                 android:id="@+id/greenBar"
@@ -109,7 +109,7 @@
 
             <TextView
                 style="@style/TipLabel"
-                android:text="@string/settings_blue" />
+                android:text="@string/options_blue" />
 
             <SeekBar
                 android:id="@+id/blueBar"
@@ -120,7 +120,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/jetbrains_mono_thin"
-                android:text="@string/settings_custom_hint"
+                android:text="@string/options_custom_hint"
                 android:textSize="12sp" />
         </LinearLayout>
 

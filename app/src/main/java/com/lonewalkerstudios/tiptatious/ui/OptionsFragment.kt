@@ -14,11 +14,11 @@ import com.google.android.material.color.MaterialColors
 import com.lonewalkerstudios.tiptatious.MainActivity
 import com.lonewalkerstudios.tiptatious.R
 import com.lonewalkerstudios.tiptatious.ThemeMode
-import com.lonewalkerstudios.tiptatious.ThemeSettings
+import com.lonewalkerstudios.tiptatious.ThemeOptions
 import java.util.Locale
 
 /** Lets the user pick the app background: follow system, light, dark or a custom color. */
-class SettingsFragment : Fragment(R.layout.fragment_settings) {
+class OptionsFragment : Fragment(R.layout.fragment_options) {
 
     private lateinit var preview: View
     private lateinit var hexEdit: EditText
@@ -39,7 +39,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             view.findViewById(R.id.blueBar),
         )
 
-        val mode = ThemeSettings.mode(context)
+        val mode = ThemeOptions.mode(context)
         group.check(
             when (mode) {
                 ThemeMode.SYSTEM -> R.id.themeSystem
@@ -49,7 +49,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             }
         )
         customSection.isVisible = mode == ThemeMode.CUSTOM
-        showColor(ThemeSettings.customColor(context))
+        showColor(ThemeOptions.customColor(context))
 
         group.setOnCheckedChangeListener { _, checkedId ->
             val newMode = when (checkedId) {
@@ -59,7 +59,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
                 else -> ThemeMode.SYSTEM
             }
             customSection.isVisible = newMode == ThemeMode.CUSTOM
-            ThemeSettings.setMode(context, newMode)
+            ThemeOptions.setMode(context, newMode)
             applyTheme()
         }
 
@@ -89,7 +89,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         val size = resources.getDimensionPixelSize(R.dimen.swatch_size)
         val margin = resources.getDimensionPixelSize(R.dimen.swatch_margin)
         val outline = MaterialColors.getColor(container, com.google.android.material.R.attr.colorOutline)
-        ThemeSettings.PRESETS.toList().chunked(6).forEach { rowColors ->
+        ThemeOptions.PRESETS.toList().chunked(6).forEach { rowColors ->
             val row = LinearLayout(requireContext()).apply { orientation = LinearLayout.HORIZONTAL }
             rowColors.forEach { color ->
                 row.addView(View(requireContext()).apply {
@@ -107,14 +107,14 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
     }
 
     private fun setColor(color: Int, applyNightMode: Boolean) {
-        ThemeSettings.setCustomColor(requireContext(), color)
+        ThemeOptions.setCustomColor(requireContext(), color)
         showColor(color)
         if (applyNightMode) applyTheme() else (activity as? MainActivity)?.applyBackground()
     }
 
     private fun applyTheme() {
         (activity as? MainActivity)?.applyBackground()
-        ThemeSettings.applyNightMode(requireContext())
+        ThemeOptions.applyNightMode(requireContext())
     }
 
     private fun showColor(color: Int) {

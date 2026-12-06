@@ -13,7 +13,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.lonewalkerstudios.tiptatious.ui.ConvertFragment
 import com.lonewalkerstudios.tiptatious.ui.GuideFragment
-import com.lonewalkerstudios.tiptatious.ui.SettingsFragment
+import com.lonewalkerstudios.tiptatious.ui.OptionsFragment
 import com.lonewalkerstudios.tiptatious.ui.TipFragment
 
 const val TAG = "MainActivity"
@@ -61,14 +61,14 @@ class MainActivity : AppCompatActivity() {
         outState.putInt(KEY_TAB, bottomNav.selectedItemId)
     }
 
-    /** Paints the custom background color from Settings, or restores the theme's background. */
+    /** Paints the custom background color from Options, or restores the theme's background. */
     fun applyBackground() {
         val root = findViewById<View>(R.id.main)
-        val color = ThemeSettings.backgroundColor(this)
+        val color = ThemeOptions.backgroundColor(this)
         if (color != null) {
             root.setBackgroundColor(color)
             // Tint the bottom bar a shade lighter or darker than the background so it still stands out.
-            val shade = if (ThemeSettings.isDark(color)) Color.WHITE else Color.BLACK
+            val shade = if (ThemeOptions.isDark(color)) Color.WHITE else Color.BLACK
             bottomNav.setBackgroundColor(ColorUtils.blendARGB(color, shade, 0.08f))
         } else {
             root.background = null
@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
     private fun createFragment(itemId: Int): Fragment = when (itemId) {
         R.id.nav_convert -> ConvertFragment()
         R.id.nav_guide -> GuideFragment()
-        R.id.nav_settings -> SettingsFragment()
+        R.id.nav_options -> OptionsFragment()
         else -> TipFragment()
     }
 
@@ -107,6 +107,6 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val KEY_TAB = "selected_tab"
-        val TABS = listOf(R.id.nav_tip, R.id.nav_convert, R.id.nav_guide, R.id.nav_settings)
+        val TABS = listOf(R.id.nav_tip, R.id.nav_convert, R.id.nav_guide, R.id.nav_options)
     }
 }

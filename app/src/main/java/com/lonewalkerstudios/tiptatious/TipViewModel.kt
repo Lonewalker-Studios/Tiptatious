@@ -17,7 +17,7 @@ class TipViewModel(app: Application) : AndroidViewModel(app) {
 
     enum class RateStatus { IDLE, LOADING, FAILED }
 
-    private val prefs = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val prefs = app.getSharedPreferences("options", Context.MODE_PRIVATE)
     private val repository = CurrencyRepository(app)
     private val executor = Executors.newSingleThreadExecutor()
 
