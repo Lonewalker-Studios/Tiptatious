@@ -1,124 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".MainActivity">
-    <!--- Views on the left side -->
-    <TextView
-        android:id="@+id/baseLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="48dp"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:text="Tip Base"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/tipPercentage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/baseLabel"
-        app:layout_constraintTop_toBottomOf="@+id/baseLabel"
-        tools:text="24%" />
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-    <TextView
-        android:id="@+id/tipLabel"
-        android:layout_width="wrap_content"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:text="Tip"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-        app:layout_constraintStart_toStartOf="@+id/totalLabel"
-        app:layout_constraintTop_toBottomOf="@+id/totalLabel" />
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav" />
 
-    <TextView
-        android:id="@+id/totalLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:text="Total"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-        app:layout_constraintStart_toStartOf="@+id/tipPercentage"
-        app:layout_constraintTop_toBottomOf="@+id/tipPercentage" />
-    <!-- Views on the right side -->
-    <EditText
-        android:id="@+id/baseEdit"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:ems="8"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:hint="Bill amount"
-        android:inputType="numberDecimal"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toBottomOf="@id/baseLabel"
-        app:layout_constraintStart_toEndOf="@+id/baseLabel"
-        app:layout_constraintTop_toTopOf="@id/baseLabel" />
-
-    <SeekBar
-        android:id="@+id/tipPercentageBar"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="23dp"
-        android:max="60"
-        app:layout_constraintStart_toStartOf="@+id/baseEdit"
-        app:layout_constraintTop_toBottomOf="@+id/baseEdit" />
-
-    <TextView
-        android:id="@+id/tipTotal"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="36dp"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:textSize="32sp"
-        app:layout_constraintStart_toStartOf="@+id/tipPercentageBar"
-        app:layout_constraintTop_toBottomOf="@+id/tipPercentageBar"
-        tools:text="103.11" />
-
-    <TextView
-        android:id="@+id/tipText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="11dp"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:textSize="32sp"
-        app:layout_constraintStart_toStartOf="@+id/tipTotal"
-        app:layout_constraintTop_toBottomOf="@+id/tipTotal"
-        tools:text="19.6" />
-
-    <TextView
-        android:id="@+id/legalLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="416dp"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:text="Copyright (C) Lonewalker Studios. All rights reserved."
-        app:flow_wrapMode="none"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tipText" />
-
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="188dp"
-        android:layout_height="69dp"
-        android:layout_marginStart="108dp"
-        android:layout_marginTop="344dp"
-        android:fontFamily="@font/jetbrains_mono_thin"
-        android:text="v1.0.3"
-        android:textSize="48sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tipText" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

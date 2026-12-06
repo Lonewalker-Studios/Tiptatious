@@ -6,4 +6,18 @@
     </style>
 
     <style name="Theme.Tiptatious" parent="Base.Theme.Tiptatious" />
+
+    <style name="TipLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_thin</item>
+        <item name="android:textAppearance">@style/TextAppearance.AppCompat.Medium</item>
+    </style>
+
+    <style name="TipValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_thin</item>
+        <item name="android:textSize">28sp</item>
+    </style>
 </resources>

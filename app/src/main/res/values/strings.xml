@@ -1,3 +1,39 @@
 <resources>
     <string name="app_name">Tiptatious</string>
+
+    <!-- Navigation -->
+    <string name="nav_tip">Tip</string>
+    <string name="nav_convert">Convert</string>
+    <string name="nav_guide">Guide</string>
+
+    <!-- Tip screen -->
+    <string name="label_country">Country</string>
+    <string name="label_tip_base">Tip Base</string>
+    <string name="label_total">Total</string>
+    <string name="label_tip">Tip</string>
+    <string name="hint_bill_amount">Bill amount</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="converted_summary">≈ %1$s total\n≈ %2$s tip</string>
+    <string name="country_tip_summary">%1$s %2$s · typically %3$d%% (%4$s)\n%5$s</string>
+
+    <!-- Convert screen -->
+    <string name="label_amount">Amount</string>
+    <string name="label_from">From</string>
+    <string name="label_to">To (home currency)</string>
+    <string name="hint_amount">Amount to convert</string>
+    <string name="swap_currencies">Swap currencies</string>
+    <string name="rate_line">1 %1$s = %2$s %3$s</string>
+    <string name="refresh_rates">Refresh rates</string>
+    <string name="rates_loading">Fetching latest rates…</string>
+    <string name="rates_offline">Offline estimates: connect to fetch live rates.</string>
+    <string name="rates_updated">Live rates · updated %1$s</string>
+    <string name="rates_failed">Couldn\'t refresh rates. Showing the last known rates.</string>
+    <string name="rates_attribution">Rates by Exchange Rate API: https://www.exchangerate-api.com</string>
+
+    <!-- Guide screen -->
+    <string name="guide_title">Average tips by country</string>
+    <string name="guide_subtitle">Typical restaurant tips. Customs vary by venue; tap a country to use it in the calculator.</string>
+    <string name="hint_search">Search country or currency</string>
+    <string name="country_detail">Range %1$s · %2$s</string>
+    <string name="copyright">Copyright (C) Lonewalker Studios. All rights reserved.</string>
 </resources>

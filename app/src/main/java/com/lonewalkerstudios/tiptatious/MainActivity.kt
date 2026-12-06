@@ -1,93 +1,79 @@
 package com.lonewalkerstudios.tiptatious
 
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
-import android.widget.EditText
-import android.widget.SeekBar
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import java.util.Locale
+import androidx.fragment.app.Fragment
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.lonewalkerstudios.tiptatious.ui.ConvertFragment
+import com.lonewalkerstudios.tiptatious.ui.GuideFragment
+import com.lonewalkerstudios.tiptatious.ui.TipFragment
 
-public const val TAG = "MainActivity"
-public const val INITIAL_TIP_PERCENT = 15
+const val TAG = "MainActivity"
+const val INITIAL_TIP_PERCENT = 15
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var baseEditAmount: EditText
-    private lateinit var seekBarTip: SeekBar
-    private lateinit var tipPercentage: TextView
-    private lateinit var total: TextView
-    private lateinit var tipAmount: TextView
+    private lateinit var bottomNav: BottomNavigationView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        baseEditAmount = findViewById(R.id.baseEdit)
-        seekBarTip = findViewById(R.id.tipPercentageBar)
-        tipPercentage = findViewById(R.id.tipPercentage)
-        total = findViewById(R.id.tipTotal)
-        tipAmount = findViewById(R.id.tipText)
-
-        seekBarTip.progress = INITIAL_TIP_PERCENT
-        tipPercentage.text = "$INITIAL_TIP_PERCENT%"
-
-
-        seekBarTip.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                Log.i(TAG, "onProgressChanged $progress")
-                tipPercentage.text = "$progress%"
-                calculate()
-            }
-
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-        })
-
-
-        baseEditAmount.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-
-            override fun afterTextChanged(s: Editable?) {
-                Log.i(TAG, "afterTextChanged $s")
-                calculate()
-            }
-        })
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            WindowInsetsCompat.CONSUMED
         }
 
+        bottomNav = findViewById(R.id.bottomNav)
+        bottomNav.setOnItemSelectedListener { item ->
+            showTab(item.itemId)
+            true
+        }
 
-        calculate()
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .add(R.id.fragmentContainer, TipFragment(), tagFor(R.id.nav_tip))
+                .commitNow()
+        }
+        showTab(bottomNav.selectedItemId)
     }
 
+    /** Switches to the given tab, e.g. after picking a country in the guide. */
+    fun selectTab(itemId: Int) {
+        bottomNav.selectedItemId = itemId
+    }
 
-    private fun calculate() {
-        val baseText = baseEditAmount.text.toString()
-        if (baseText.isEmpty()) {
-            tipAmount.text = ""
-            total.text = ""
-            return
+    private fun showTab(itemId: Int) {
+        val fm = supportFragmentManager
+        val tx = fm.beginTransaction()
+        TABS.forEach { id ->
+            val existing = fm.findFragmentByTag(tagFor(id))
+            when {
+                id == itemId && existing == null ->
+                    tx.add(R.id.fragmentContainer, createFragment(id), tagFor(id))
+                id == itemId -> tx.show(existing!!)
+                existing != null -> tx.hide(existing)
+            }
         }
+        tx.commitNow()
+    }
 
-        val baseAmount = baseText.toDoubleOrNull() ?: 0.0
-        val tipPercent = seekBarTip.progress
+    private fun createFragment(itemId: Int): Fragment = when (itemId) {
+        R.id.nav_convert -> ConvertFragment()
+        R.id.nav_guide -> GuideFragment()
+        else -> TipFragment()
+    }
 
-        val tipAmountFinal = baseAmount * tipPercent / 100
-        val totalAmount = baseAmount + tipAmountFinal
+    private fun tagFor(itemId: Int) = "tab_$itemId"
 
-
-        tipAmount.text = String.format(Locale.US, "%.2f", tipAmountFinal)
-        total.text = String.format(Locale.US, "%.2f", totalAmount)
+    private companion object {
+        val TABS = listOf(R.id.nav_tip, R.id.nav_convert, R.id.nav_guide)
     }
 }

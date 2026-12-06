@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="24dp">
+
+        <!-- Labels on the left -->
+        <TextView
+            android:id="@+id/countryLabel"
+            style="@style/TipLabel"
+            android:layout_marginTop="40dp"
+            android:text="@string/label_country"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/baseLabel"
+            style="@style/TipLabel"
+            android:layout_marginTop="40dp"
+            android:text="@string/label_tip_base"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/countryLabel" />
+
+        <TextView
+            android:id="@+id/tipPercentage"
+            style="@style/TipLabel"
+            android:layout_marginTop="32dp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/baseLabel"
+            tools:text="24%" />
+
+        <TextView
+            android:id="@+id/totalLabel"
+            style="@style/TipLabel"
+            android:layout_marginTop="32dp"
+            android:text="@string/label_total"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tipPercentage" />
+
+        <TextView
+            android:id="@+id/tipLabel"
+            style="@style/TipLabel"
+            android:layout_marginTop="24dp"
+            android:text="@string/label_tip"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/totalLabel" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/labelBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="end"
+            app:constraint_referenced_ids="countryLabel,baseLabel,tipPercentage,totalLabel,tipLabel" />
+
+        <!-- Values on the right -->
+        <Spinner
+            android:id="@+id/countrySpinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            app:layout_constraintBottom_toBottomOf="@id/countryLabel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/countryLabel" />
+
+        <EditText
+            android:id="@+id/baseEdit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:fontFamily="@font/jetbrains_mono_thin"
+            android:hint="@string/hint_bill_amount"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="@id/baseLabel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/baseLabel" />
+
+        <SeekBar
+            android:id="@+id/tipPercentageBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:max="60"
+            app:layout_constraintBottom_toBottomOf="@id/tipPercentage"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/tipPercentage" />
+
+        <TextView
+            android:id="@+id/tipTotal"
+            style="@style/TipValue"
+            android:layout_marginStart="24dp"
+            app:layout_constraintBaseline_toBaselineOf="@id/totalLabel"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            tools:text="103.11 USD" />
+
+        <TextView
+            android:id="@+id/tipText"
+            style="@style/TipValue"
+            android:layout_marginStart="24dp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tipLabel"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            tools:text="19.60 USD" />
+
+        <TextView
+            android:id="@+id/convertedText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/jetbrains_mono_thin"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tipLabel"
+            tools:text="≈ 95.10 EUR total · 18.08 EUR tip" />
+
+        <TextView
+            android:id="@+id/countryNote"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/note_background"
+            android:fontFamily="@font/jetbrains_mono_thin"
+            android:lineSpacingExtra="4dp"
+            android:padding="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/convertedText"
+            tools:text="Japan · typically 0% (0%)\nTipping is not done and can cause confusion." />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
